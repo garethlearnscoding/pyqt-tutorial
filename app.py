@@ -8,9 +8,13 @@ class MainWindow(QMainWindow):
         super().__init__()
 
         self.setWindowTitle("My App")
+
         button = QPushButton("Press Me!")
 
+        self.setFixedSize(QSize(400,300))
+
         self.setCentralWidget(button)
+
 
 
 app = QApplication(sys.argv)
