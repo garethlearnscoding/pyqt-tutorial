@@ -1,5 +1,5 @@
 import sys
-from PyQt6.QtWidgets import QApplication, QMainWindow, QPushButton
+from PyQt6.QtWidgets import QApplication, QMainWindow, QLabel, QLineEdit, QVBoxLayout, QWidget
 
 class MainWindow(QMainWindow):
     def __init__(self):
@@ -9,17 +9,21 @@ class MainWindow(QMainWindow):
 
         self.setWindowTitle("Signals")
 
-        self.button = QPushButton("Press Me!")
-        self.button.clicked.connect(self.the_button_was_clicked)
+        self.label = QLabel()
 
-        self.setCentralWidget(self.button)
+        self.input = QLineEdit()
+        self.input.textChanged.connect(self.label.setText)
 
-    
-    def the_button_was_clicked(self):
-        self.button.setText("You already clicked me")
-        self.button.setEnabled(False)
+        layout = QVBoxLayout()
+        layout.addWidget(self.input)
+        layout.addWidget(self.label)
 
-        self.setWindowTitle("One Timer")        
+        container = QWidget()
+        container.setLayout(layout)
+
+        self.setCentralWidget(container)
+
+
 
 app=QApplication(sys.argv)
 
