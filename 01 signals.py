@@ -5,6 +5,8 @@ class MainWindow(QMainWindow):
     def __init__(self):
         super().__init__()
 
+        self.button_is_checked = True
+
         self.setWindowTitle("Signals")
 
         button = QPushButton("Press Me!")
@@ -19,6 +21,8 @@ class MainWindow(QMainWindow):
         print("Clicked!")
 
     def the_button_was_toggled(self,checked):
+        self.button_is_checked = checked
+        
         print("Checked?",checked)
 
 
